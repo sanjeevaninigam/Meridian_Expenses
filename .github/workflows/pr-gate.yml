@@ -107,7 +107,7 @@ jobs:
         with: { node-version: 22, cache: npm }
       - run: npm ci --ignore-scripts
       - run: npm run audit:prod
-      - uses: actions/dependency-review-action@v4
+      - uses: actions/dependency-review-action@v5
         with: { fail-on-severity: high }
 
   security-tests:
