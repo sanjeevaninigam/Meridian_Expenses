@@ -83,7 +83,7 @@ jobs:
     steps:
       - uses: actions/download-artifact@v4
         with: { name: sbom-cyclonedx }
-      - uses: anchore/scan-action@v6
+      - uses: anchore/scan-action@v7
         with:
           sbom: sbom.cdx.json
           fail-build: true
