@@ -1,0 +1,43 @@
+{
+  "name": "meridian-expenses-express",
+  "version": "1.0.0",
+  "private": true,
+  "description": "INTENTIONALLY VULNERABLE teaching artefact \u2014 CCT PGDip Cybersecurity, Secure Programming and Scripting CA1. Do not deploy.",
+  "main": "server.js",
+  "engines": {
+    "node": ">=22.13"
+  },
+  "scripts": {
+    "seed": "node seed.js",
+    "start": "node server.js",
+    "lint": "eslint . --max-warnings 0",
+    "test": "node tests/run.js",
+    "audit:prod": "npm audit --omit=dev --audit-level=high",
+    "prepare": "husky",
+    "report:object-injection": "node scripts/object-injection-report.js",
+    "check:workflows": "node scripts/verify-workflows.js",
+    "pin-actions": "node scripts/pin-actions.js",
+    "test:pipeline": "node --test \"tests/pipeline/*.test.js\""
+  },
+  "dependencies": {
+    "better-sqlite3": "^11.3.0",
+    "cookie-parser": "^1.4.6",
+    "ejs": "^3.1.10",
+    "express": "^4.19.2",
+    "jsonwebtoken": "^9.0.2"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.14.0",
+    "eslint": "^9.14.0",
+    "eslint-plugin-security": "^3.0.1",
+    "globals": "^15.12.0",
+    "husky": "^9.1.6",
+    "lint-staged": "^15.2.10"
+  },
+  "lint-staged": {
+    "*.js": "eslint --max-warnings 0"
+  },
+  "allowScripts": {
+    "better-sqlite3@11.10.0": true
+  }
+}

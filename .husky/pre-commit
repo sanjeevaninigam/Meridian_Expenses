@@ -1,0 +1,11 @@
+# Convenience layer only: `git commit --no-verify` bypasses it. CI is the control.
+
+echo "pre-commit: ESLint on staged files"
+npx --no-install lint-staged || exit 1
+
+echo "pre-commit: gitleaks on staged changes"
+if ! command -v gitleaks >/dev/null 2>&1; then
+  echo "gitleaks not found (need >= 8.19). Install: https://github.com/gitleaks/gitleaks#installing" >&2
+  exit 1
+fi
+gitleaks git --pre-commit --staged --redact --verbose --config .gitleaks.toml

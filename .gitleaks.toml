@@ -1,0 +1,16 @@
+title = "Meridian Expenses gitleaks config"
+
+[extend]
+useDefault = true
+
+# Default rules rarely catch low-entropy, hand-typed signing secrets.
+[[rules]]
+id = "hardcoded-signing-secret"
+description = "Signing secret assigned from a string literal"
+regex = '''(?i)(jwt|token|session|signing)[_-]?(secret|key)\s*[:=]\s*['"][^'"]{6,}['"]'''
+keywords = ["secret", "key"]
+tags = ["secret", "jwt"]
+
+[allowlist]
+description = "Lockfile integrity hashes and generated reports are not secrets"
+paths = ['''package-lock\.json''', '''reports/.*''']
