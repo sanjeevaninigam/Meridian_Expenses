@@ -56,7 +56,7 @@ jobs:
       - run: npm run lint
       - name: Object-injection false-positive burden
         run: npm run report:object-injection
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: always()
         with: { name: object-injection-report, path: reports/object-injection.json }
 
@@ -92,7 +92,7 @@ jobs:
           semgrep scan --metrics=off --error
           --config p/javascript --config p/nodejs --config p/owasp-top-ten
           --sarif --output reports-semgrep.sarif .
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: always()
         with: { name: semgrep-sarif, path: reports-semgrep.sarif }
 
@@ -123,7 +123,7 @@ jobs:
         run: choco install sqlite -y --no-progress
       - run: npm ci
       - run: npm test
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: always()
         with: { name: security-test-reports, path: reports/ }
 

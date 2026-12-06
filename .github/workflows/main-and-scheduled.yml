@@ -56,7 +56,7 @@ jobs:
         run: npm audit --audit-level=high
       - name: Verify registry signatures / provenance
         run: npm audit signatures
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: always()
         with: { name: npm-audit, path: npm-audit.json }
 
@@ -72,7 +72,7 @@ jobs:
       - run: npm ci --ignore-scripts
       - name: Generate SBOM
         run: npx --yes @cyclonedx/cyclonedx-npm --omit dev --output-format JSON --output-file sbom.cdx.json
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with: { name: sbom-cyclonedx, path: sbom.cdx.json }
 
   sbom-scan:
