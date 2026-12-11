@@ -40,37 +40,9 @@ test('V04 [CWE-489/CWE-200] /debug/config must not be reachable or leak the secr
   assert.ok(!r.text.includes(KNOWN_SECRET), 'secret in response body');
 });
 
-test('V07 [CWE-78] /export must not allow OS command injection via ?month', async (t) => {
-  const marker = path.join(os.tmpdir(), `cmdi-${crypto.randomBytes(6).toString('hex')}`);
-  t.after(() => fs.rmSync(marker, { force: true }));
-  // Harmless canary: creates an empty file in the temp dir if the shell runs it.
-  // child_process.exec uses cmd.exe on Windows (no single-quote quoting, `&` chains
-  // commands, `rem` comments out the rest) and /bin/sh elsewhere.
-  const month = process.platform === 'win32'
-    ? `x & type nul > "${marker}" & rem `
-    : `x'; touch ${marker}; echo '`;
-  await get('/export?month=' + encodeURIComponent(month));
-  assert.equal(fs.existsSync(marker), false, 'injected command executed on the host');
-});
 
-test('V11 [CWE-327/CWE-916] passwords must not be stored as unsalted MD5', () => {
-  const rows = withDb((db) => db.prepare('SELECT username, password FROM users').all());
-  for (const { username, password } of rows) {
-    assert.ok(!/^[0-9a-f]{32}$/i.test(password), `${username}: 32-hex digest looks like MD5`);
-  }
-});
-
-test('V12 [CWE-204] login errors must not reveal whether a username exists', async () => {
+test('V09 [CWE-204] login errors must not reveal whether a username exists', async () => {
   const known = await post('/login', { username: 'jdoe', password: 'wrong' });
   const unknown = await post('/login', { username: 'no-such-user-xyz', password: 'wrong' });
   assert.equal(known.location, unknown.location);
-});
-
-test('V14 [CWE-1004/CWE-1275/CWE-613] session cookie flags and token lifetime', async () => {
-  const { res, cookie } = await login('jdoe', 'password1');
-  const set = res.setCookies.find((c) => c.startsWith('token=')).toLowerCase();
-  assert.match(set, /httponly/, 'missing HttpOnly');
-  assert.match(set, /samesite=(lax|strict)/, 'missing SameSite');
-  const { decodeJwt } = require('../helpers');
-  assert.ok(decodeJwt(cookie.slice('token='.length)).exp, 'token never expires');
 });

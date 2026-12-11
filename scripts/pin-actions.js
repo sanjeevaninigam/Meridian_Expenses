@@ -19,14 +19,34 @@ async function gh(p) {
   const headers = { accept: 'application/vnd.github+json', 'user-agent': 'meridian-pin-actions' };
   if (process.env.GITHUB_TOKEN) headers.authorization = `Bearer ${process.env.GITHUB_TOKEN}`;
   const r = await fetch('https://api.github.com' + p, { headers });
-  if (!r.ok) throw new Error(`GitHub API ${p} -> ${r.status}`);
+  if (!r.ok) {
+    const err = new Error(`GitHub API ${p} -> ${r.status}`);
+    err.status = r.status;
+    throw err;
+  }
   return r.json();
 }
 
 async function resolve(repo, ref) {
   const k = `${repo}@${ref}`;
   if (cache.has(k)) return cache.get(k);
-  const j = await gh(`/repos/${repo}/git/ref/tags/${encodeURIComponent(ref)}`);
+  // Most actions publish major versions as tags, but some (e.g.
+  // actions/dependency-review-action since v4.8.3) use a long-lived branch
+  // named v4 instead, so try tags first and fall back to branches on 404 only.
+  let j;
+  for (const kind of ['tags', 'heads']) {
+    try {
+      j = await gh(`/repos/${repo}/git/ref/${kind}/${encodeURIComponent(ref)}`);
+      if (kind === 'heads') {
+        console.warn(`note: ${repo}@${ref} is a branch, not a tag; pinning its current commit. ` +
+          `Prefer an exact release tag (e.g. ${ref}.x.y) if you want a stable version comment.`);
+      }
+      break;
+    } catch (e) {
+      if (e.status !== 404) throw e;
+    }
+  }
+  if (!j) throw new Error(`Cannot resolve ${repo}@${ref} as a tag or a branch`);
   let { type, sha } = j.object;
   while (type === 'tag') { // annotated tag -> follow to the commit
     const t = await gh(`/repos/${repo}/git/tags/${sha}`);
