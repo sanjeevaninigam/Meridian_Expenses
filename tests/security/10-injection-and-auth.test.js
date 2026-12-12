@@ -1,10 +1,10 @@
 'use strict';
 const { test } = require('node:test');
 const assert = require('node:assert/strict');
-const fs = require('node:fs');
-const os = require('node:os');
-const path = require('node:path');
-const crypto = require('node:crypto');
+// const fs = require('node:fs');
+// const os = require('node:os');
+// const path = require('node:path');
+// const crypto = require('node:crypto');
 const { get, post, login, forgeJwt, KNOWN_SECRET, withDb } = require('../helpers');
 
 test('V01 [CWE-89] SQL injection in /login must not bypass authentication', async () => {
