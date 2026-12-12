@@ -4,6 +4,7 @@ const { spawn, spawnSync } = require('node:child_process');
 const fs = require('node:fs');
 const net = require('node:net');
 const path = require('node:path');
+const crypto = require('node:crypto');
 
 const root = path.join(__dirname, '..');
 const BASE = 'http://127.0.0.1:3000';
@@ -21,9 +22,9 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
   if (await portBusy()) { console.error('Port 3000 already in use; stop the running app first.'); process.exit(2); }
   const seed = spawnSync(process.execPath, ['seed.js'], { cwd: root, stdio: 'inherit' });
   if (seed.status !== 0) process.exit(seed.status || 2);
-
-  const log = fs.createWriteStream(path.join(root, 'reports', 'server.log'));
-  const server = spawn(process.execPath, ['server.js'], { cwd: root });
+  const randomByte = crypto.randomBytes(32).toString('hex');
+  const log = fs.createWriteStream(path.join(root, 'reports', 'server.log'));  
+  const server = spawn(process.execPath, ['server.js'], { cwd: root, env: { ...process.env, JWT_SECRET: randomByte } });
   server.stdout.pipe(log); server.stderr.pipe(log);
 
   let up = false;
@@ -39,7 +40,7 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
     '--test-reporter=spec', '--test-reporter-destination=stdout',
     '--test-reporter=junit', `--test-reporter-destination=${path.join(root, 'reports', 'junit.xml')}`,
     ...files,
-  ], { cwd: root, stdio: 'inherit', env: { ...process.env, BASE_URL: BASE, DB_PATH } });
+  ], { cwd: root, stdio: 'inherit', env: { ...process.env, BASE_URL: BASE, DB_PATH: DB_PATH, JWT_SECRET: randomByte } });
 
   server.kill();
   process.exit(r.status === null ? 1 : r.status);

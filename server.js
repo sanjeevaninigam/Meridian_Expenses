@@ -12,13 +12,17 @@ const express = require('express');
 const cookieParser = require('cookie-parser');
 const jwt = require('jsonwebtoken');
 const crypto = require('crypto');
-const { exec } = require('child_process');
+// const { exec } = require('child_process');
 const path = require('path');
 const Database = require('better-sqlite3');
 
 const app = express();
 const db = new Database(path.join(__dirname, 'expenses.db'));
 const JWT_SECRET = process.env.JWT_SECRET;
+if (!JWT_SECRET) {
+  console.error('JWT_SECRET is not set. Refusing to start.');
+  process.exit(1);
+}
 
 app.set('view engine', 'ejs');
 app.set('views', path.join(__dirname, 'views'));
@@ -36,6 +40,23 @@ function currentUser(req) {
   } catch (e) {
     return null;
   }
+}
+
+// Reusable authentication and authorisation middleware.
+function requireAuth(req, res, next) {
+  const user = currentUser(req);
+  if (!user) {
+    return res.status(401).send('Authentication required');
+  }
+  req.user = user;
+  next();
+}
+
+function requireAdmin(req, res, next) {
+  if (!req.user || req.user.role !== 'admin') {
+    return res.status(403).send('Access denied');
+  }
+  next();
 }
 
 app.get('/', (req, res) => {
@@ -57,12 +78,9 @@ app.post('/login', (req, res) => {
   `).get(username, md5(password || ''));
 
   if (!row) {
-    const exists = db.prepare(
-      'SELECT 1 FROM users WHERE username = ?'
-    ).get(username);
-
+    // One generic message, so the response never reveals whether the username exists.
     return res.redirect('/login?e=' + encodeURIComponent(
-      exists ? 'Wrong password.' : 'No such user.'
+      'Invalid username or password.'
     ));
   }
 
@@ -80,17 +98,19 @@ app.post('/login', (req, res) => {
 
 app.get('/logout', (req, res) => { res.clearCookie('token'); res.redirect('/login'); });
 
-app.get('/claim/:id', (req, res) => {
-  const row = db.prepare('SELECT * FROM claims WHERE id = ?').get(req.params.id);
+// Ownership is enforced in the query. Someone else's claim and a missing claim
+// both return 404, so the response does not confirm that a claim exists.
+app.get('/claim/:id', requireAuth, (req, res) => {
+  const row = db.prepare('SELECT * FROM claims WHERE id = ? AND user_id = ?')
+    .get(req.params.id, req.user.uid);
   if (!row) return res.status(404).send('Not found');
   res.render('claim', { c: row });
 });
 
-app.post('/claim/new', (req, res) => {
-  const u = currentUser(req);
+app.post('/claim/new', requireAuth, (req, res) => {
   db.prepare(`INSERT INTO claims (user_id, merchant, amount, note, status)
               VALUES (?,?,?,?,'pending')`)
-    .run(u && u.uid, req.body.merchant, req.body.amount, req.body.note);
+    .run(req.user.uid, req.body.merchant, req.body.amount, req.body.note);
   res.redirect('/');
 });
 
@@ -192,24 +212,7 @@ app.post('/profile', (req, res) => {
   res.redirect('/');
 });
 
-//First, create reusable authentication and authorisation middleware.
-function requireAuth(req, res, next) {
-  const user = currentUser(req);
-  if (!user) {
-    return res.status(401).send('Authentication required');
-  }
-  req.user = user;
-  next();
-}
-
-function requireAdmin(req, res, next) {
-  if (!req.user || req.user.role !== 'admin') {
-    return res.status(403).send('Access denied');
-  }
-  next();
-}
-
-//Then protect the endpoint:
+// Protect the admin endpoint with the middleware defined above.
 app.get('/admin/users', requireAuth, requireAdmin, (req, res) => {
 
     const rows = db.prepare(
@@ -239,9 +242,6 @@ app.get('/go', (req, res) => {
 
   res.redirect(next);
 });
-
-app.get('/debug/config', (req, res) =>
-  res.json({ jwtSecret: JWT_SECRET, db: path.join(__dirname, 'expenses.db'), node: process.version }));
 
 
 app.listen(3000, '127.0.0.1', () =>
