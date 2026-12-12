@@ -1,18 +1,18 @@
 <?xml version="1.0" encoding="utf-8"?>
 <testsuites>
-	<testcase name="F01 valid credentials sign in and redirect home" time="0.246860" classname="test" file="E:\TestPipeLine\Meridian_Expenses\tests\security\00-functional.test.js"/>
-	<testcase name="F02 wrong password is refused with no session" time="0.013841" classname="test" file="E:\TestPipeLine\Meridian_Expenses\tests\security\00-functional.test.js"/>
-	<testcase name="F03 authenticated user can submit a valid claim" time="0.129383" classname="test" file="E:\TestPipeLine\Meridian_Expenses\tests\security\00-functional.test.js"/>
-	<testcase name="F04 logout clears the session cookie" time="0.022855" classname="test" file="E:\TestPipeLine\Meridian_Expenses\tests\security\00-functional.test.js"/>
-	<testcase name="V01 [CWE-89] SQL injection in /login must not bypass authentication" time="0.044054" classname="test" file="E:\TestPipeLine\Meridian_Expenses\tests\security\10-injection-and-auth.test.js"/>
-	<testcase name="V02 [CWE-89/CWE-915] /profile must not allow privilege escalation" time="0.182762" classname="test" file="E:\TestPipeLine\Meridian_Expenses\tests\security\10-injection-and-auth.test.js"/>
-	<testcase name="V03 [CWE-798/CWE-347] token signed with the shipped JWT secret must be rejected" time="0.039764" classname="test" file="E:\TestPipeLine\Meridian_Expenses\tests\security\10-injection-and-auth.test.js"/>
-	<testcase name="V04 [CWE-489/CWE-200] /debug/config must not be reachable or leak the secret" time="0.003396" classname="test" file="E:\TestPipeLine\Meridian_Expenses\tests\security\10-injection-and-auth.test.js"/>
-	<testcase name="V09 [CWE-204] login errors must not reveal whether a username exists" time="0.008642" classname="test" file="E:\TestPipeLine\Meridian_Expenses\tests\security\10-injection-and-auth.test.js"/>
-	<testcase name="V05 [CWE-639] IDOR: a user must not read another user's claim" time="0.063765" classname="test" file="E:\TestPipeLine\Meridian_Expenses\tests\security\20-access-control.test.js"/>
-	<testcase name="V06 [CWE-862/CWE-285] /admin/users requires an admin" time="0.011912" classname="test" file="E:\TestPipeLine\Meridian_Expenses\tests\security\20-access-control.test.js"/>
-	<testcase name="V07 [CWE-306] anonymous users must not create claims" time="0.037426" classname="test" file="E:\TestPipeLine\Meridian_Expenses\tests\security\20-access-control.test.js"/>
-	<testcase name="V08 [CWE-601] /go must not redirect to external sites" time="0.008409" classname="test" file="E:\TestPipeLine\Meridian_Expenses\tests\security\20-access-control.test.js"/>
+	<testcase name="F01 valid credentials sign in and redirect home" time="0.058932" classname="test" file="E:\TestPipeLine\Meridian_Expenses\tests\security\00-functional.test.js"/>
+	<testcase name="F02 wrong password is refused with no session" time="0.005975" classname="test" file="E:\TestPipeLine\Meridian_Expenses\tests\security\00-functional.test.js"/>
+	<testcase name="F03 authenticated user can submit a valid claim" time="0.051769" classname="test" file="E:\TestPipeLine\Meridian_Expenses\tests\security\00-functional.test.js"/>
+	<testcase name="F04 logout clears the session cookie" time="0.006920" classname="test" file="E:\TestPipeLine\Meridian_Expenses\tests\security\00-functional.test.js"/>
+	<testcase name="V01 [CWE-89] SQL injection in /login must not bypass authentication" time="0.045452" classname="test" file="E:\TestPipeLine\Meridian_Expenses\tests\security\10-injection-and-auth.test.js"/>
+	<testcase name="V02 [CWE-89/CWE-915] /profile must not allow privilege escalation" time="0.102402" classname="test" file="E:\TestPipeLine\Meridian_Expenses\tests\security\10-injection-and-auth.test.js"/>
+	<testcase name="V03 [CWE-798/CWE-347] token signed with the shipped JWT secret must be rejected" time="0.010318" classname="test" file="E:\TestPipeLine\Meridian_Expenses\tests\security\10-injection-and-auth.test.js"/>
+	<testcase name="V04 [CWE-489/CWE-200] /debug/config must not be reachable or leak the secret" time="0.006596" classname="test" file="E:\TestPipeLine\Meridian_Expenses\tests\security\10-injection-and-auth.test.js"/>
+	<testcase name="V09 [CWE-204] login errors must not reveal whether a username exists" time="0.007123" classname="test" file="E:\TestPipeLine\Meridian_Expenses\tests\security\10-injection-and-auth.test.js"/>
+	<testcase name="V05 [CWE-639] IDOR: a user must not read another user's claim" time="0.045935" classname="test" file="E:\TestPipeLine\Meridian_Expenses\tests\security\20-access-control.test.js"/>
+	<testcase name="V06 [CWE-862/CWE-285] /admin/users requires an admin" time="0.007667" classname="test" file="E:\TestPipeLine\Meridian_Expenses\tests\security\20-access-control.test.js"/>
+	<testcase name="V07 [CWE-306] anonymous users must not create claims" time="0.006502" classname="test" file="E:\TestPipeLine\Meridian_Expenses\tests\security\20-access-control.test.js"/>
+	<testcase name="V08 [CWE-601] /go must not redirect to external sites" time="0.006155" classname="test" file="E:\TestPipeLine\Meridian_Expenses\tests\security\20-access-control.test.js"/>
 	<!-- tests 13 -->
 	<!-- suites 0 -->
 	<!-- pass 13 -->
@@ -20,5 +20,5 @@
 	<!-- cancelled 0 -->
 	<!-- skipped 0 -->
 	<!-- todo 0 -->
-	<!-- duration_ms 1401.6064 -->
+	<!-- duration_ms 671.0802 -->
 </testsuites>
