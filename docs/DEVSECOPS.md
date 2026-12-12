@@ -21,20 +21,11 @@ Black-box tests (`tests/security/*.test.js`, Node built-in `node:test`, no extra
 | V03 | Hard-coded JWT secret → token forgery | `JWT_SECRET` | 798, 347 | A02 |
 | V04 | Debug endpoint discloses secret | `/debug/config` | 489, 200 | A05 |
 | V05 | IDOR / no auth on claims | `/claim/:id` | 639, 306 | A01 |
-| V06 | Path traversal | `/receipt?f=` | 22 | A01 |
-| V07 | OS command injection | `/export?month=` | 78 | A03 |
-| V08 | Missing authorisation on admin page | `/admin/users` | 862 | A01 |
-| V09 | Anonymous claim creation | `POST /claim/new` | 306 | A01 |
-| V10 | Open redirect | `/go?next=` | 601 | A01 |
-| V11 | Unsalted MD5 password storage | `seed.js`, `/login` | 327, 916 | A02 |
-| V12 | User enumeration | `POST /login` | 204 | A07 |
-| V13 | No brute-force protection | `POST /login` | 307 | A07 |
-| V14 | Cookie without HttpOnly/SameSite; token never expires | `/login` | 1004, 1275, 613 | A05 / A07 |
-| V15 | Missing security headers, `X-Powered-By` | all | 693, 200 | A05 |
-| V16 | Stack-trace leakage / unhandled error | `POST /profile` | 209 | A05 |
-| V17 | Stored XSS | claim fields (view) | 79 | A03 |
-| V18 | Reflected XSS | `/login?e=` (view) | 79 | A03 |
-| V19 | No input validation (negative/non-numeric amount) | `POST /claim/new` | 20 | A04 |
+| V06 | Missing authorisation on admin page | `/admin/users` | 862 | A01 |
+| V07 | Anonymous claim creation | `POST /claim/new` | 306 | A01 |
+| V08| Open redirect | `/go?next=` | 601 | A01 |
+| V09| User enumeration | `POST /login` | 204 | A07 |
+
 
 For the CA1 "six **distinct** vulnerabilities" rule, group by root cause, e.g. SQL injection (V01/V02 are one pattern), command injection, path traversal, broken access control (V05/V08/V09), hard-coded secret (V03/V04), weak credential storage (V11).
 
